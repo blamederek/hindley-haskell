@@ -19,7 +19,7 @@ let rec insert x = function
 
 ## Quick start
 
-Install GHC and Cabal with [GHCup](https://www.haskell.org/ghcup/), then:
+Install GHC and Cabal with [GHCup](https://www.haskell.org/ghcup/), then download in order:
 
 ```
 cabal update
