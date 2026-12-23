@@ -79,3 +79,5 @@ The language has no mutable references, so it needs no value restriction.
 No modules, records, guards, or-patterns or user-defined operators. Types and
 constructors cannot be redefined. Type annotation variables such as `'a` are
 flexible, as in OCaml, not rigid.
+
+A mini programming language that figures out your types and catches mistakes before you even run your code.
