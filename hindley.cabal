@@ -1,0 +1,29 @@
+cabal-version:      2.4
+name:               hindley
+version:            0.1.0.0
+synopsis:           A small ML with Hindley-Milner type inference
+build-type:         Simple
+
+common shared
+  default-language: Haskell2010
+  build-depends:    base >= 4.14 && < 5, containers, mtl, transformers
+  ghc-options:      -Wall
+
+library
+  import:           shared
+  hs-source-dirs:   src
+  exposed-modules:  Syntax Lexer Parser Types Env Exhaustive Infer Eval Stdlib Session
+
+executable hindley
+  import:           shared
+  hs-source-dirs:   app
+  main-is:          Main.hs
+  build-depends:    hindley
+  ghc-options:      -rtsopts "-with-rtsopts=-K64m"
+
+test-suite spec
+  import:           shared
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Spec.hs
+  build-depends:    hindley
